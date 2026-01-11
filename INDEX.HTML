@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basta Digital Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu-screen" class="container">
+        <h1 class="logo">¡BASTA!</h1>
+        <div class="section">
+            <p>¿Cuántos juegan?</p>
+            <div class="selector">
+                <button onclick="cambiarJugadores(-1)">-</button>
+                <span id="num-display">2</span>
+                <button onclick="cambiarJugadores(1)">+</button>
+            </div>
+        </div>
+        <div id="inputs-container" class="inputs-area"></div>
+        <button class="btn-main" onclick="empezarJuego()">¡EMPEZAR JUEGO!</button>
+    </div>
+
+    <div id="game-screen" class="container" style="display: none;">
+        <div class="status-bar">
+            <span id="player-turn-name">Jugador</span>
+            <span id="player-lives">❤️❤️</span>
+        </div>
+        
+        <div class="letter-box" id="display-letter">?</div>
+        <div class="question-box" id="display-question">¿Listos?</div>
+        
+        <div class="timer-container">
+            <svg class="timer-svg" viewBox="0 0 100 100">
+                <circle class="timer-path" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div id="timer-number">30</div>
+        </div>
+
+        <button id="btn-generate" class="btn-main" onclick="generarRonda()">GENERAR LETRA</button>
+        <button id="btn-done" class="btn-main btn-success" onclick="jugadorCumplio()" style="display: none;">¡LO DIJE!</button>
+    </div>
+
+    <div id="result-screen" class="container" style="display: none;">
+        <h1 class="logo">FIN DEL JUEGO</h1>
+        <div id="winner-message"></div>
+        <button class="btn-main" onclick="location.reload()">VOLVER A JUGAR</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
